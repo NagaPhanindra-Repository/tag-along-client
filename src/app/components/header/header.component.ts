@@ -1,6 +1,7 @@
-import { Component, OnInit } from '@angular/core';
+import { Component, HostListener, OnInit } from '@angular/core';
 import { tap } from 'rxjs/operators';
 import { AuthenticationService } from 'src/app/services/authentication.service';
+import { JwtServiceService } from 'src/app/services/jwt-service.service';
 
 @Component({
   selector: 'app-header',
@@ -8,12 +9,31 @@ import { AuthenticationService } from 'src/app/services/authentication.service';
   styleUrls: ['./header.component.css']
 })
 export class HeaderComponent implements OnInit {
-  isUserLoggedIn = false;
+  
+  isUserLoggedIn = this.authenticationService.loginSuccess$.asObservable;
+  sampleData: string = '';
+  isNavbarFixed: boolean = false;
 
-  constructor(private authenticationService:AuthenticationService) { }
+  @HostListener('window:scroll', ['$event']) onScroll() {
+    if (window.scrollY > 100) {
+      this.isNavbarFixed = true;
+    } else {
+      this.isNavbarFixed = false;
+    }
+  }
+
+  constructor(public authenticationService:AuthenticationService, public jwstService : JwtServiceService) { }
 
   ngOnInit(){
-    this.authenticationService.getLoginSuccess$.pipe(tap(value => this.isUserLoggedIn=value));
+    
+    console.log('is user logged in');
+    console.log(this.isUserLoggedIn);
+
+    //this.authenticationService.getLoginSuccess$.pipe(tap(value => this.isUserLoggedIn=value));
+    console.log(this.isUserLoggedIn);
+  }
+  logOut(){
+    this.authenticationService.logOut();
   }
 
 }

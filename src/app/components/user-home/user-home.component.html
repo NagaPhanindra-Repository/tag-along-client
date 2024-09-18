@@ -1,1 +1,24 @@
-<p>Welcome to #tagAlong</p>
+<div class="d-inline-flex p-2">
+    
+       
+      
+
+<div class="row row-cols-1 row-cols-md-3 g-4">
+    
+    <div class="col" *ngFor="let event of events | async">
+      <div class="card h-100">
+        <img src="../../../assets/{{event.eventType}}.jpg" class="card-img-top" alt="Skyscrapers"/>
+        <div class="card-body">
+          <h5 class="card-title">{{ event.userName}}</h5>
+          <p class="card-text">
+            {{event.eventType}}
+          </p>
+        </div>
+        <div class="card-footer">
+          <small class="text-muted">Last updated 3 mins ago</small>
+        </div>
+      </div>
+    </div>
+    
+  </div>
+</div>

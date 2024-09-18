@@ -3,6 +3,7 @@ import { Injectable } from '@angular/core';
 import { HttpClient } from '@angular/common/http';
 import { BehaviorSubject, Observable } from 'rxjs';
 import { map } from 'rxjs/operators';
+import { Router } from '@angular/router';
 
 @Injectable({
   providedIn: 'root'
@@ -14,7 +15,7 @@ export class AuthenticationService {
   loginSuccess = false;
   invalidLogin$: BehaviorSubject<boolean> = new BehaviorSubject<boolean>(false);
   loginSuccess$: BehaviorSubject<boolean> = new BehaviorSubject<boolean>(false);
-  constructor(private http: HttpClient) { }
+  constructor(private http: HttpClient,private router: Router) { }
 
   register(user: any): Observable<any> {
     return this.http.post(`${this.baseUrl}/signin`, user);
@@ -28,10 +29,12 @@ export class AuthenticationService {
   }
   logOut(){
     localStorage.clear;
+    sessionStorage.clear();
     this.invalidLogin=true;
      this.loginSuccess=false;
      this.loginSuccess$.next(false);
      this.invalidLogin$.next(true);
+     this.router.navigate(['/login']);
   }
   setTokenValue(token:any){
      this.token$.next(token);

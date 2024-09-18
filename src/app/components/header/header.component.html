@@ -1,46 +1,97 @@
   <!-- Navbar -->
-  <nav class="navbar navbar-expand-lg navbar-light bg-white">
-    <div class="container-fluid">
-      <button
-        class="navbar-toggler"
-        type="button"
-        
-        aria-controls="jumbotronExample"
-        aria-expanded="false"
-        aria-label="Toggle navigation"
-      >
-        <i class="fas fa-bars"></i>
-      </button>
-      <div
-        class="collapse navbar-collapse"
-        id="jumbotronExample"
-      >
-        <ul class="navbar-nav me-auto mb-2 mb-lg-0">
-          <li class="nav-item active">
-            <a class="nav-link" aria-current="page" href="#">Home</a>
-          </li>
-          <li class="nav-item">
-            <a class="nav-link" href="#">Features</a>
-          </li>
-          <li class="nav-item">
-            <a class="nav-link" href="#">Pricing</a>
-          </li>
-          <li class="nav-item">
-            <a class="nav-link" href="#">About</a>
-          </li>
-          <li class="nav-item">
-            <a class="nav-link" href="/login">Login</a>
-          </li>
-        </ul>
+  <div [ngClass]="!(authenticationService.loginSuccess$ | async) ?  'bg-image login' :'bg-image home'">
+    <div class="navbar navbar-expand-lg navbar-dark shadow-5-strong text-white"
+    [ngClass]="isNavbarFixed?'fixed':'notfixed'" 
+    (scroll) = "onScroll()"
+    >
+      <div class="container-fluid">
+        <button
+          class="navbar-toggler"
+          type="button"
+          
+          aria-controls="jumbotronExample"
+          aria-expanded="false"
+          aria-label="Toggle navigation"
+        >
+          <i class="fas fa-bars"></i>
+        </button>
+        <div
+          class="collapse navbar-collapse"
+          id="jumbotronExample"
+        >
+  
+          <ul class="navbar-nav me-auto mb-2 mb-lg-0 nav-trans">
+            <li class="nav-item active">
+              <a class="navbar-brand nav-link text-white" target="_blank" href="">
+                <strong># @</strong>
+              </a>
+            </li>
+            <li class="nav-item active">
+              <a class="nav-link text-white" aria-current="page" href="#">Home</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link text-white" href="#">Features</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link text-white" href="#">Pricing</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link text-white" href="#">About</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link text-white" href="#">contact</a>
+            </li>
+            <li class="nav-item d-flex align-items-center me-3 me-3">
+            <div class="d-flex align-items-center" >
+              <a type="button" href="#" class="btn nav-link me-3 px-3 " 
+              *ngIf="(authenticationService.loginSuccess$ | async)">
+              {{jwstService.getUserSubject().sub | titlecase}}
+              </a>
+              
+              <a type="button" href="/login" class="btn nav-link me-3 px-3 " 
+              *ngIf="!(authenticationService.loginSuccess$ | async)">
+                Login
+              </a>
+              
+              
+              <a type="button" href="/register" class="btn nav-link me-3 me-3"
+              *ngIf="!(authenticationService.loginSuccess$ | async)">
+                Sign up for free
+              </a>
+              <a type="button" (click)='logOut()' class="btn nav-link me-3 me-3"
+              *ngIf="(authenticationService.loginSuccess$ | async)">
+                Logout
+              </a>
+            
+            </div>
+            </li>
+          </ul>
+          
+       
+        </div>
+    </div>
+  </div>
+    <!-- Navbar -->
+  
+    <!-- Jumbotron -->
+  
+    
+       <div class="mask" >
+        <div class="d-flex justify-content-center align-items-center h-100">
+          <div class="text-white">
+            <h5 class="mb-5"  *ngIf="!(authenticationService.loginSuccess$ | async)"></h5>
+            
+            <h5 class="mb-5"  *ngIf="!(authenticationService.loginSuccess$ | async)">Share your plans and get taged along. OR Find your friends plans and tag along....</h5>
+            <a data-mdb-ripple-init class="btn btn-outline-light btn-lg text-white" 
+            *ngIf="!(authenticationService.loginSuccess$ | async)"
+             href="" role="button">Create Account</a>
+             
+            <h4 class="mb-5"  *ngIf="(authenticationService.loginSuccess$ | async)">
+              Welcome to #@ TagAlong {{jwstService.getUserSubject().sub}}</h4>
+          </div>
+        </div>
       </div>
     </div>
-  </nav>
-  <!-- Navbar -->
-
-  <!-- Jumbotron -->
-  <div class="p-5 text-center bg-light">
-    <h1 class="mb-3">#@</h1>
-    <h4 class="mb-3">TagAlong</h4>
-    <a class="btn btn-primary" href="" role="button">Create Account</a>
-  </div>
-  <!-- Jumbotron -->
+    <!-- Jumbotron -->
+  
+   

@@ -10,6 +10,7 @@ import { LoginComponent } from './components/login/login.component';
 import { UserHomeComponent } from './components/user-home/user-home.component';
 import { AuthenticationInterceptorService } from './services/authentication-interceptor.service';
 import { HeaderComponent } from './components/header/header.component';
+import { JwtServiceService } from './services/jwt-service.service';
 
 @NgModule({
   declarations: [

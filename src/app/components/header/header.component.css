@@ -1,0 +1,25 @@
+.login{
+  background-image: url('../../../assets/home.jpeg');
+  background-size: 100% 120%;
+  height: 500px;
+  }
+
+  .home{
+    background-image: url('../../../assets/beach.jpg');
+    background-size: 100% 120%;
+    height: 500px;
+    }
+    .fixed {
+      position: fixed;
+      z-index: 2;
+      width: 100%;
+    }
+    .notfixed {
+      position: static;
+      top: -60px;
+    }
+    .nav-trans {
+      background-color: #000;
+      color: #fff;
+      opacity: .5;
+    }
