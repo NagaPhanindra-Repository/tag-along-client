@@ -7,11 +7,13 @@ import { AuthenticationService } from './authentication.service';
 })
 export class JwtServiceService {
 
-  constructor() { 
-    
+  constructor(private authenticationService : AuthenticationService) { 
+    this.authenticationService.token?.subscribe( (res: any) => this.token=res);
   }
+  token : string = '';
 
-  token = localStorage.getItem('token') ;
+ // token = localStorage.getItem('token') ;
+   
 
   getUserSubject(){
     return jwtDecode(this.token as any);

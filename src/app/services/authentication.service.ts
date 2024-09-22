@@ -11,6 +11,7 @@ import { Router } from '@angular/router';
 export class AuthenticationService {
   private baseUrl = 'http://localhost:8080/api/auth';
   token$: BehaviorSubject<string> = new BehaviorSubject<string>('');
+  token = this.token$.asObservable();
   invalidLogin = false;
   loginSuccess = false;
   invalidLogin$: BehaviorSubject<boolean> = new BehaviorSubject<boolean>(false);
@@ -34,6 +35,7 @@ export class AuthenticationService {
      this.loginSuccess=false;
      this.loginSuccess$.next(false);
      this.invalidLogin$.next(true);
+     this.token$.next('');
      this.router.navigate(['/login']);
   }
   setTokenValue(token:any){
