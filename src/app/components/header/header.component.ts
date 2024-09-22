@@ -9,7 +9,7 @@ import { JwtServiceService } from 'src/app/services/jwt-service.service';
   styleUrls: ['./header.component.css']
 })
 export class HeaderComponent implements OnInit {
-  
+
   isUserLoggedIn = this.authenticationService.loginSuccess$.asObservable;
   sampleData: string = '';
   isNavbarFixed: boolean = false;
@@ -22,17 +22,17 @@ export class HeaderComponent implements OnInit {
     }
   }
 
-  constructor(public authenticationService:AuthenticationService, public jwstService : JwtServiceService) { }
+  constructor(public authenticationService: AuthenticationService, public jwstService: JwtServiceService) { }
 
-  ngOnInit(){
-    
+  ngOnInit() {
+
     console.log('is user logged in');
     console.log(this.isUserLoggedIn);
 
     //this.authenticationService.getLoginSuccess$.pipe(tap(value => this.isUserLoggedIn=value));
     console.log(this.isUserLoggedIn);
   }
-  logOut(){
+  logOut() {
     this.authenticationService.logOut();
   }
 

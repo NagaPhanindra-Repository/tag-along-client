@@ -1,13 +1,27 @@
 .login{
   background-image: url('../../../assets/home.jpeg');
   background-size: 100% 120%;
-  height: 500px;
+  overflow: hidden;
+  }
+  .bg-img{
+height: 100vh;
+width: 100vw;
+object-fit: cover;
+position: absolute;
+top: 0;
+left: 0;
+z-index: -1;
+filter: brightness(0.6);
+  }
+  .nav-bar-scrolled{
+    box-shadow: 0 3px 10px rgb(0, 0, 0.15);
   }
 
   .home{
     background-image: url('../../../assets/beach.jpg');
     background-size: 100% 120%;
     height: 500px;
+    overflow: hidden;
     }
     .fixed {
       position: fixed;
@@ -22,4 +36,23 @@
       background-color: #000;
       color: #fff;
       opacity: .5;
+    }
+    .nav-link{
+      position: relative;
+
+    }
+    .nav-link::after {
+      content: '';
+      opacity: 0;
+      transition: all 0.2s;
+      height: 2px;
+      width: 100%;
+      background-color: greenyellow;
+      position: absolute;
+      bottom: 0;
+      left: 0;
+
+    }
+    .nav-link:hover::after{
+     opacity: 1;
     }

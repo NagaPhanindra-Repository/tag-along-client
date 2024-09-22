@@ -1,22 +1,79 @@
-<div class="container mt-5">
-    <div class="row justify-content-center">
-      <div class="col-md-6">
-        <div class="card">
-          <div class="card-header">Login</div>
-          <div class="card-body">
-            <form (ngSubmit)="login()">
-              <div class="form-group">
-                <label for="usernameOrEmail">usernameOrEmail</label>
-                <input type="text" class="form-control" id="usernameOrEmail" [(ngModel)]="credentials.usernameOrEmail" name="usernameOrEmail" required>
-              </div>
-              <div class="form-group">
-                <label for="password">Password</label>
-                <input type="password" class="form-control" id="password" [(ngModel)]="credentials.password" name="password" required>
-              </div>
-              <button type="submit" class="btn btn-primary">Login</button>
-            </form>
+<div>
+  <div class="cont_centrar">
+    <div class="cont_login">
+      <div class="cont_info_log_sign_up">
+        <div class="col_md_login">
+          <div class="cont_ba_opcitiy">
+
+            <h2>LOGIN</h2>
+            <p>Login to share your plans or see your friends plans.</p>
+            <button class="btn_login" (click)="change_to_login()">LOGIN</button>
+          </div>
+        </div>
+        <div class="col_md_sign_up">
+          <div class="cont_ba_opcitiy">
+            <h2>SIGN UP</h2>
+
+
+            <p>Create account for free and get notified about your friends plans to tag along.</p>
+
+            <button class="btn_sign_up" (click)="change_to_sign_up()">SIGN UP</button>
           </div>
         </div>
       </div>
+
+
+
+      <div class="cont_forms">
+
+        <div class="cont_form_login">
+          <a href="#" (click)="hidden_login_and_sign_up()"><strong>X</strong></a>
+          <h2>LOGIN</h2>
+          <form (ngSubmit)="login()">
+
+
+            <input type="text" placeholder="Email" [(ngModel)]="credentials.usernameOrEmail" name="usernameOrEmail"
+              required />
+
+
+            <input type="password" placeholder="Password" [(ngModel)]="credentials.password" name="password" required />
+            <!-- <button class="btn_login" (click)="login()">LOGIN</button> -->
+
+            <button type="submit" class="form-control" class="btn_login">LOGIN</button>
+          </form>
+        </div>
+
+        <div class="cont_form_sign_up">
+          <a href="#" (click)="hidden_login_and_sign_up()"><strong>X</strong></a>
+          <h2>SIGN UP</h2>
+          <form (ngSubmit)="register()">
+            <input type="text" placeholder="User Name" id="userName" [(ngModel)]="user.userName" name="userName"
+              required>
+            <input type="email" placeholder="Email Address" id="emailAddress" [(ngModel)]="user.emailAddress"
+              name="emailAddress" required>
+            <input type="password" placeholder="Password" id="password" [(ngModel)]="user.password" name="password"
+              required>
+            <input type="mobileNumber" placeholder="Mobile Number" id="mobileNumber" [(ngModel)]="user.mobileNumber"
+              name="mobileNumber" required>
+            <input type="countryCode" placeholder="Country Code" id="countryCode" [(ngModel)]="user.countryCode"
+              name="countryCode" required>
+            <input type="firstName" placeholder="First Name" id="firstName" [(ngModel)]="user.firstName"
+              name="firstName" required>
+            <input type="lastName" placeholder="Last Name" id="lastName" [(ngModel)]="user.lastName" name="lastName"
+              required>
+            <input type="roleName" placeholder="Role" id="roleName" [(ngModel)]="user.roleName" name="roleName"
+              required>
+            <!-- <button class="btn_sign_up" (click)="change_to_sign_up()">SIGN UP</button> -->
+            <button type="submit" class="btn_sign_up">Register</button>
+          </form>
+        </div>
+
+      </div>
+
     </div>
   </div>
+</div>
+
+
+<!-- footer -->
+
