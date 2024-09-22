@@ -1,0 +1,45 @@
+
+      .notfixed {
+        position: static;
+        top: -60px;
+      }
+      .fixed-side {
+        position: fixed;
+        top: 60px;
+      }
+      .nav-trans {
+        background-color: #000;
+        color: #fff;
+        opacity: .5;
+      }
+      .nav-link{
+        position: relative;
+        color: #fcfafa;
+  
+      }
+      .nav-link::after {
+        content: '';
+        opacity: 0;
+        transition: all 0.2s;
+        height: 2px;
+        width: 100%;
+        background-color: greenyellow;
+        position: absolute;
+        bottom: 0;
+        left: 0;
+  
+      }
+      .nav-link:hover::after{
+       opacity: 1;
+      }
+      .nav-link> .active > .a{
+        opacity: .5;
+        color: #fff;
+        background-color: #161617; 
+       border-color: #494F57; 
+       }
+    
+       .nav-pills > .nav-link.active {
+        background-color: rgb(81, 71, 71);
+      color: white;
+    }

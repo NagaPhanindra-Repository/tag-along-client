@@ -1,18 +1,73 @@
-<div class="container-relative d-flex flex-column">
-<div class="row row-cols-1 row-cols-md-3 g-4">
-  <div class="col" *ngFor="let event of events | async">
-    <div class="card h-100">
-      <img src="../../../assets/{{event.eventType}}.jpg" class="card-img-top" alt="Skyscrapers"/>
-      <div class="card-body">
-        <h5 class="card-title">{{ event.userName}}</h5>
-        <p class="card-text">
-          {{event.eventType}}
-        </p>
+<!-- side nav-->
+<div class="d-flex align-items-start">
+  <div class="nav navbar-dark flex-column nav-pills me-3 navbar navbar-dark navbar-expand-lg nav-trans" id="v-pills-tab" role="tablist" aria-orientation="vertical"
+  [ngClass]="isNavbarFixed?'fixed-side':'notfixed'"
+  (scroll)="onScroll()"
+  
+  >
+  <a class="nav-link disabled" aria-disabled="true">Plans</a>
+    <a class="nav-link active" id="v-pills-home-tab" data-bs-toggle="pill" data-bs-target="#v-pills-home"  role="tab" aria-controls="v-pills-home" aria-selected="true">Yours</a>
+    <a class="nav-link" id="v-pills-profile-tab" data-bs-toggle="pill" data-bs-target="#v-pills-profile" type="button" role="tab" aria-controls="v-pills-profile" aria-selected="false">Friends</a>
+    <a class="nav-link" id="v-pills-messages-tab" data-bs-toggle="pill" data-bs-target="#v-pills-messages" type="button" role="tab" aria-controls="v-pills-messages" aria-selected="false">Around</a>
+    <a class="nav-link" id="v-pills-Near-tab" data-bs-toggle="pill" data-bs-target="#v-pills-Near" type="button" role="tab" aria-controls="v-pills-Near" aria-selected="false">Near</a>
+    <a class="nav-link" id="v-pills-settings-tab" data-bs-toggle="pill" data-bs-target="#v-pills-settings" type="button" role="tab" aria-controls="v-pills-settings" aria-selected="false">Favorites</a>
+  </div>
+  <div class="tab-content" id="v-pills-tabContent">
+    <div class="tab-pane fade show active" id="v-pills-home" role="tabpanel" aria-labelledby="v-pills-home-tab">
+      
+
+      
+      <div class="row row-cols-1 row-cols-md-3 g-4">
+        <div class="col" *ngFor="let event of events | async">
+          <div class="card h-100">
+            <img src="../../../assets/{{event.eventType}}.jpg" class="card-img-top" alt="Skyscrapers"/>
+            <div class="card-body">
+              <h5 class="card-title">{{ event.userName}}</h5>
+              <p class="card-text">
+                {{event.eventType}}
+              </p>
+            </div>
+            <div class="card-footer">
+              <small class="text-muted">Last updated 3 mins ago</small>
+            </div>
+          </div>
+        </div>
       </div>
-      <div class="card-footer">
-        <small class="text-muted">Last updated 3 mins ago</small>
-      </div>
+
+
+
     </div>
+    <div class="tab-pane fade" id="v-pills-profile" role="tabpanel" aria-labelledby="v-pills-profile-tab">
+
+
+
+      <div class="row row-cols-1 row-cols-md-3 g-4">
+        <div class="col" *ngFor="let friendsEvent of friendsEvents | async">
+          <div class="card h-100">
+            <img src="../../../assets/{{friendsEvent.eventType}}.jpg" class="card-img-top" alt="Skyscrapers"/>
+            <div class="card-body">
+              <h5 class="card-title">{{ friendsEvent.userName}}</h5>
+              <p class="card-text">
+                {{friendsEvent.eventType}}
+              </p>
+            </div>
+            <div class="card-footer">
+              <small class="text-muted">Last updated 3 mins ago</small>
+            </div>
+          </div>
+        </div>
+      </div>
+
+
+
+
+    </div>
+    <div class="tab-pane fade" id="v-pills-messages" role="tabpanel" aria-labelledby="v-pills-messages-tab">...</div>
+    <div class="tab-pane fade" id="v-pills-near" role="tabpanel" aria-labelledby="v-pills-near-tab">...</div>
+    <div class="tab-pane fade" id="v-pills-settings" role="tabpanel" aria-labelledby="v-pills-settings-tab">...</div>
   </div>
 </div>
-</div>
+
+
+ <!-- side nav end-->
+

@@ -13,10 +13,6 @@ left: 0;
 z-index: -1;
 filter: brightness(0.6);
   }
-  .nav-bar-scrolled{
-    box-shadow: 0 3px 10px rgb(0, 0, 0.15);
-  }
-
   .home{
     background-image: url('../../../assets/beach.jpg');
     background-size: 100% 120%;
@@ -31,6 +27,10 @@ filter: brightness(0.6);
     .notfixed {
       position: static;
       top: -60px;
+    }
+    .fixed-side {
+      position: fixed;
+      top: 60px;
     }
     .nav-trans {
       background-color: #000;

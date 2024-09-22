@@ -14,4 +14,7 @@ export class EventsServiceService {
   getUserEvents(userName: any): Observable<any> {
     return this.http.get(`${this.baseUrl}/events/${userName}`);
   }
+  getUserFriendsEvents(userName: any): Observable<any> {
+    return this.http.get(`${this.baseUrl}/events/friends/${userName}`);
+  }
 }
