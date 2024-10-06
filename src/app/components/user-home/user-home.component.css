@@ -43,3 +43,9 @@
         background-color: rgb(81, 71, 71);
       color: white;
     }
+    .people-img{
+      height: 8rem;
+    }
+    .people-font{
+      font-size: 0.8rem;
+    }
