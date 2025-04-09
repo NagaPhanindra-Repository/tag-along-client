@@ -41,6 +41,17 @@
     
           
           <div class="row row-cols-1 row-cols-md-3 g-4">
+
+
+            <div class="card card-trans h-100">
+              <div class="example-button-container">
+                <button mat-fab extended (click)="createEvent()">
+                  <mat-icon>add</mat-icon>
+                </button>
+                Create new event
+              </div>
+            </div>
+
             <div class="col" *ngFor="let event of events | async">
               <div class="card h-100">
                 <img src="../../../assets/{{event.eventType}}.jpg" class="card-img-top" alt="Skyscrapers"/>
@@ -52,7 +63,7 @@
                 </div>
                 <div class="card-footer">
                   <small class="text-muted">Last updated 3 mins ago</small>
-                  <button type="button" class="btn btn-dark">Edit</button>
+                  <button class="btn btn-dark btn-sm" mat-button (click)="editEvent(event)">Edit event</button>
                 </div>
               </div>
             </div>
@@ -101,7 +112,7 @@
       <div class="row row-cols-1  g-4" >
         <div class="col" *ngFor="let people of peopleMayKnow | async; let i = index">
           <div class="card h-100">
-            <img src="../../../assets/{{people.followerName}}.jpeg" class="card-img-top" alt="Skyscrapers"/>
+            <img src="../../../assets/{{people.followerName}}.jpeg" class="card-img-top" alt="No Profile photo"/>
             <div class="card-body">
               <h5 class="card-title">{{ people.followerName}}</h5>
               <p class="card-text people-font">
@@ -109,8 +120,8 @@
               </p>
             </div>
             <div class="card-footer">
-              <small class="text-muted people-font" *ngIf="!disabledButtons[i]"><button type="button" class="btn btn-dark btn-sm" (click)="followRequest(people.followerName, i)">Follow</button> To join Gang</small> 
-              <small class="text-muted people-font" *ngIf="disabledButtons[i]"><button type="button" class="btn btn-dark btn-sm" >Sent</button> To join Gang</small> 
+              <small class="text-muted people-font" *ngIf="!disabledButtons[i]"><button type="button" class="btn btn-dark btn-sm" (click)="followRequest(people.followerName, i)">Request to join gang</button></small> 
+              <small class="text-muted people-font" *ngIf="disabledButtons[i]"><button type="button" class="btn btn-dark btn-sm" ></button>Reuested to join Gang</small> 
 
             </div>
           </div>

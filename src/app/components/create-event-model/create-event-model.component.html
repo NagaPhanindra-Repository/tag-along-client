@@ -1,0 +1,24 @@
+<h2 mat-dialog-title>Edit event</h2>
+<mat-dialog-content class="mat-typography">
+
+  <form  [formGroup]="myForm" (ngSubmit)="onSubmit()" class="display-vertical">
+    <mat-form-field >
+      <mat-label>Gang member name</mat-label>
+      <input matInput placeholder="Ex. Pizza" formControlName="userName"/>
+    </mat-form-field>
+  
+    <mat-form-field >
+        <mat-label>Event name</mat-label>
+        <input matInput placeholder="Ex. Pizza" formControlName="eventname"/>
+      </mat-form-field>
+      <mat-form-field >
+        <mat-label>Event name</mat-label>
+        <input matInput placeholder="Ex. Pizza" formControlName="eventType"/>
+      </mat-form-field>
+      <button mat-raised-button color="primary" class="btn btn-dark btn-sm"  type="submit">Submit</button>
+  </form>
+  
+</mat-dialog-content>
+<mat-dialog-actions align="end">
+  <button class="btn btn-dark btn-sm"  [mat-dialog-close]="true" mat-button mat-dialog-close>Cancel</button>
+</mat-dialog-actions>

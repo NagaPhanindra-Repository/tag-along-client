@@ -11,6 +11,18 @@ import { UserHomeComponent } from './components/user-home/user-home.component';
 import { AuthenticationInterceptorService } from './services/authentication-interceptor.service';
 import { HeaderComponent } from './components/header/header.component';
 import { JwtServiceService } from './services/jwt-service.service';
+import { BrowserAnimationsModule } from '@angular/platform-browser/animations';
+import { MatDialogModule } from '@angular/material/dialog';
+import { EditEventModelComponent } from './components/edit-event-model/edit-event-model.component';
+import {MatInputModule} from '@angular/material/input';
+// import {MatFormFieldModule} from '@angular/material/form-field';
+// import { FormBuilder, FormGroup, Validators } from '@angular/forms';
+ import {MatFormFieldModule} from '@angular/material/form-field';
+ import { ReactiveFormsModule } from '@angular/forms';
+ import {MatIconModule} from '@angular/material/icon';
+import {MatDividerModule} from '@angular/material/divider';
+import {MatButtonModule} from '@angular/material/button';
+import { CreateEventModelComponent } from './components/create-event-model/create-event-model.component';
 
 @NgModule({
   declarations: [
@@ -18,13 +30,24 @@ import { JwtServiceService } from './services/jwt-service.service';
     CreateAccountComponent,
     LoginComponent,
     UserHomeComponent,
-    HeaderComponent
+    HeaderComponent,
+    EditEventModelComponent,
+    CreateEventModelComponent
   ],
   imports: [
     BrowserModule,
     AppRoutingModule,
     FormsModule,
-    HttpClientModule
+    HttpClientModule,
+    BrowserAnimationsModule,
+    MatDialogModule,
+    MatFormFieldModule,
+    MatInputModule,
+    ReactiveFormsModule,
+    MatIconModule,
+    MatDividerModule,
+    MatButtonModule
+   
   ],
   providers: [{provide: HTTP_INTERCEPTORS, useClass: AuthenticationInterceptorService, multi: true}],
   bootstrap: [AppComponent]

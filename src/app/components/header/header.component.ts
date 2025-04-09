@@ -1,7 +1,7 @@
 import { Component, HostListener, OnInit } from '@angular/core';
-import { tap } from 'rxjs/operators';
 import { AuthenticationService } from 'src/app/services/authentication.service';
 import { JwtServiceService } from 'src/app/services/jwt-service.service';
+import { ReactiveFormsModule, FormGroup, FormBuilder, Validators } from '@angular/forms';
 
 @Component({
   selector: 'app-header',

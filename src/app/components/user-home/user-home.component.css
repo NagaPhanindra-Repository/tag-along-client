@@ -49,3 +49,12 @@
     .people-font{
       font-size: 0.8rem;
     }
+
+    .mat-fab {
+      background-color: rgb(159, 156, 157);
+      color: rgb(55, 11, 29);
+    }
+
+    .card-trans{
+      background-color: rgb(0, 0, 0,0);
+    }

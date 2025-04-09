@@ -3,6 +3,9 @@ import { observable, Observable } from 'rxjs';
 import { Follow } from 'src/app/model/follow';
 import { EventsServiceService } from 'src/app/services/events-service.service';
 import { JwtServiceService } from 'src/app/services/jwt-service.service';
+import { EditEventModelComponent } from '../edit-event-model/edit-event-model.component';
+import { MatDialog } from '@angular/material/dialog';
+import { CreateEventModelComponent } from '../create-event-model/create-event-model.component';
 
 @Component({
   selector: 'app-user-home',
@@ -30,7 +33,8 @@ export class UserHomeComponent implements OnInit {
     }
   }
 
-  constructor(private eventsService:EventsServiceService, private jwstService : JwtServiceService) { 
+  constructor(private eventsService:EventsServiceService, private jwstService : JwtServiceService,
+     public dialog : MatDialog) { 
     
   }
 
@@ -46,6 +50,7 @@ export class UserHomeComponent implements OnInit {
     this.followerRequest.followerName = followerName;
     this.followerRequest.requestType = 'follow';
     console.log('inside it');
+    console.log(followerName);
     this.eventsService.follow(this.followerRequest).subscribe(() => {
       console.log('Success');
       this.followSentTo = followerName;
@@ -56,4 +61,28 @@ export class UserHomeComponent implements OnInit {
     });
   }
 
+  editEvent(event: any){
+    console.log("in it")
+    const dialogRef = this.dialog.open(EditEventModelComponent);
+    this.eventsService.editEvent(event);
+    dialogRef.afterClosed().subscribe((result: any) => {
+      console.log(`Dialog result: ${result}`);
+      this.events = this.eventsService.getUserEvents(this.jwstService.getUserSubject().sub);
+    });
+  
+  }
+
+  createEvent(){
+    console.log("in it")
+    const dialogRef = this.dialog.open(CreateEventModelComponent);
+    dialogRef.afterClosed().subscribe((result: any) => {
+      console.log(`Dialog result: ${result}`);
+      this.events = this.eventsService.getUserEvents(this.jwstService.getUserSubject().sub);
+    });
+  
+  }
+
+  random() :number{
+    return Math.floor(Math.random() * 100) + 1;
+  }
 }
