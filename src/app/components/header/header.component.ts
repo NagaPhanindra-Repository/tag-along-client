@@ -1,12 +1,14 @@
-import { Component, HostListener, OnInit } from '@angular/core';
+import { Component, HostListener, OnInit, ChangeDetectionStrategy } from '@angular/core';
 import { AuthenticationService } from 'src/app/services/authentication.service';
 import { JwtServiceService } from 'src/app/services/jwt-service.service';
 import { ReactiveFormsModule, FormGroup, FormBuilder, Validators } from '@angular/forms';
 
 @Component({
-  selector: 'app-header',
-  templateUrl: './header.component.html',
-  styleUrls: ['./header.component.css']
+    selector: 'app-header',
+    templateUrl: './header.component.html',
+    styleUrls: ['./header.component.css'],
+    changeDetection: ChangeDetectionStrategy.Eager,
+    standalone: false
 })
 export class HeaderComponent implements OnInit {
 
@@ -14,7 +16,7 @@ export class HeaderComponent implements OnInit {
   sampleData: string = '';
   isNavbarFixed: boolean = false;
 
-  @HostListener('window:scroll', ['$event']) onScroll() {
+  @HostListener('window:scroll') onScroll() {
     if (window.scrollY > 100) {
       this.isNavbarFixed = true;
     } else {

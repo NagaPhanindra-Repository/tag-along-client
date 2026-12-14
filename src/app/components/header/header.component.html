@@ -32,21 +32,29 @@
         </li>
       </ul>
       <div class="btn text-white" role="sign-up">
-        <a type="button" href="#" class="nav-link text-white" *ngIf="(authenticationService.loginSuccess$ | async)">
-          {{jwstService.getUserSubject().sub | titlecase}}
-        </a>
-        <a type="button" href="/register" class="nav-link" *ngIf="!(authenticationService.loginSuccess$ | async)">
-          Sign up for free
-        </a>
+        @if ((authenticationService.loginSuccess$ | async)) {
+          <a type="button" href="#" class="nav-link text-white">
+            {{jwstService.getUserSubject().sub | titlecase}}
+          </a>
+        }
+        @if (!(authenticationService.loginSuccess$ | async)) {
+          <a type="button" href="/register" class="nav-link">
+            Sign up for free
+          </a>
+        }
       </div>
       <div class="btn text-white" role="login">
 
-        <a type="button" href="/login" class="nav-link" *ngIf="!(authenticationService.loginSuccess$ | async)">
-          Login
-        </a>
-        <a type="button" (click)='logOut()' class="nav-link" *ngIf="(authenticationService.loginSuccess$ | async)">
-          Logout
-        </a>
+        @if (!(authenticationService.loginSuccess$ | async)) {
+          <a type="button" href="/login" class="nav-link">
+            Login
+          </a>
+        }
+        @if ((authenticationService.loginSuccess$ | async)) {
+          <a type="button" (click)='logOut()' class="nav-link">
+            Logout
+          </a>
+        }
 
       </div>
     </div>
@@ -57,16 +65,22 @@
 <div class="mask">
   <div class="d-flex justify-content-center align-items-center h-100">
     <div class="text-white">
-      <h5 class="mb-5" *ngIf="!(authenticationService.loginSuccess$ | async)"></h5>
+      @if (!(authenticationService.loginSuccess$ | async)) {
+        <h5 class="mb-5"></h5>
+      }
 
-      <h5 class="mb-5" *ngIf="!(authenticationService.loginSuccess$ | async)">Share your plans and get taged along. OR
+      @if (!(authenticationService.loginSuccess$ | async)) {
+        <h5 class="mb-5">Share your plans and get taged along. OR
         Find your friends plans and tag along....</h5>
-      <!-- <a class="btn btn-outline-light btn-lg text-white" 
+      }
+      <!-- <a class="btn btn-outline-light btn-lg text-white"
       *ngIf="!(authenticationService.loginSuccess$ | async)"
-       href="" role="button">Create Account</a> -->
+    href="" role="button">Create Account</a> -->
 
-      <h4 class="mb-5" *ngIf="(authenticationService.loginSuccess$ | async)">
-        Welcome to #@ TagAlong {{jwstService.getUserSubject().sub}}</h4>
-    </div>
+    @if ((authenticationService.loginSuccess$ | async)) {
+      <h4 class="mb-5">
+      Welcome to #&#64; TagAlong {{jwstService.getUserSubject().sub}}</h4>
+    }
   </div>
+</div>
 </div>

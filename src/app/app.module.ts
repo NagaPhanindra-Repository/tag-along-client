@@ -1,7 +1,7 @@
 import { NgModule } from '@angular/core';
 import { BrowserModule } from '@angular/platform-browser';
 import { FormsModule } from '@angular/forms';
-import { HTTP_INTERCEPTORS, HttpClientModule } from '@angular/common/http';
+import { HTTP_INTERCEPTORS, provideHttpClient, withInterceptorsFromDi, withXhr } from '@angular/common/http';
 
 import { AppRoutingModule } from './app-routing.module';
 import { AppComponent } from './app.component';
@@ -15,9 +15,8 @@ import { BrowserAnimationsModule } from '@angular/platform-browser/animations';
 import { MatDialogModule } from '@angular/material/dialog';
 import { EditEventModelComponent } from './components/edit-event-model/edit-event-model.component';
 import {MatInputModule} from '@angular/material/input';
-// import {MatFormFieldModule} from '@angular/material/form-field';
 // import { FormBuilder, FormGroup, Validators } from '@angular/forms';
- import {MatFormFieldModule} from '@angular/material/form-field';
+import {MatFormFieldModule} from '@angular/material/form-field';
  import { ReactiveFormsModule } from '@angular/forms';
  import {MatIconModule} from '@angular/material/icon';
 import {MatDividerModule} from '@angular/material/divider';
@@ -38,7 +37,6 @@ import { CreateEventModelComponent } from './components/create-event-model/creat
     BrowserModule,
     AppRoutingModule,
     FormsModule,
-    HttpClientModule,
     BrowserAnimationsModule,
     MatDialogModule,
     MatFormFieldModule,
@@ -47,9 +45,11 @@ import { CreateEventModelComponent } from './components/create-event-model/creat
     MatIconModule,
     MatDividerModule,
     MatButtonModule
-   
   ],
-  providers: [{provide: HTTP_INTERCEPTORS, useClass: AuthenticationInterceptorService, multi: true}],
+  providers: [
+    { provide: HTTP_INTERCEPTORS, useClass: AuthenticationInterceptorService, multi: true },
+    provideHttpClient(withXhr(), withInterceptorsFromDi())
+  ],
   bootstrap: [AppComponent]
 })
 export class AppModule { }

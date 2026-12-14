@@ -1,18 +1,20 @@
-import { Component, OnInit } from '@angular/core';
+import { Component, OnInit, ChangeDetectionStrategy } from '@angular/core';
 import { EventsServiceService } from 'src/app/services/events-service.service';
-import {ReactiveFormsModule, FormGroup, FormBuilder, Validators} from '@angular/forms';
+import {ReactiveFormsModule, UntypedFormGroup, UntypedFormBuilder, Validators} from '@angular/forms';
 import { MatDialogRef } from '@angular/material/dialog';
 @Component({
-  selector: 'app-edit-event-model',
-  templateUrl: './edit-event-model.component.html',
-  styleUrls: ['./edit-event-model.component.css']
+    selector: 'app-edit-event-model',
+    templateUrl: './edit-event-model.component.html',
+    styleUrls: ['./edit-event-model.component.css'],
+    changeDetection: ChangeDetectionStrategy.Eager,
+    standalone: false
 })
 export class EditEventModelComponent implements OnInit {
 
   event :any;
   objectChanged: boolean = false;
-  myForm: FormGroup ;
-  constructor(private eventService : EventsServiceService, private fb: FormBuilder, 
+  myForm: UntypedFormGroup ;
+  constructor(private eventService : EventsServiceService, private fb: UntypedFormBuilder,
     public dialog : MatDialogRef<EditEventModelComponent>
     ) { 
       this.myForm = this.fb.group({

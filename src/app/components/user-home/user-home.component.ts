@@ -1,4 +1,4 @@
-import { Component, HostListener, OnInit } from '@angular/core';
+import { Component, HostListener, OnInit, ChangeDetectionStrategy } from '@angular/core';
 import { observable, Observable } from 'rxjs';
 import { Follow } from 'src/app/model/follow';
 import { EventsServiceService } from 'src/app/services/events-service.service';
@@ -8,9 +8,11 @@ import { MatDialog } from '@angular/material/dialog';
 import { CreateEventModelComponent } from '../create-event-model/create-event-model.component';
 
 @Component({
-  selector: 'app-user-home',
-  templateUrl: './user-home.component.html',
-  styleUrls: ['./user-home.component.css']
+    selector: 'app-user-home',
+    templateUrl: './user-home.component.html',
+    styleUrls: ['./user-home.component.css'],
+    changeDetection: ChangeDetectionStrategy.Eager,
+    standalone: false
 })
 export class UserHomeComponent implements OnInit {
   events: Observable<any> = this.eventsService.getUserEvents(this.jwstService.getUserSubject().sub);
@@ -25,7 +27,7 @@ export class UserHomeComponent implements OnInit {
 
   isNavbarFixed: boolean = false;
 
-  @HostListener('window:scroll', ['$event']) onScroll() {
+  @HostListener('window:scroll') onScroll() {
     if (window.scrollY > 100) {
       this.isNavbarFixed = true;
     } else {

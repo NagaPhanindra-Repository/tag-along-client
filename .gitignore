@@ -32,9 +32,12 @@ speed-measure-plugin*.json
 .history/*
 
 # misc
+/.angular/cache
 /.sass-cache
 /connect.lock
 /coverage
+/test-results
+/playwright-report
 /libpeerconnection.log
 npm-debug.log
 yarn-error.log
